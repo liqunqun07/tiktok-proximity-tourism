@@ -70,40 +70,56 @@ def architecture():
 
 
 def framework():
-    fig, ax = plt.subplots(figsize=(7.0, 4.9))
-    ax.set_xlim(0, 106); ax.set_ylim(-9, 59); ax.axis("off")
+    fig, ax = plt.subplots(figsize=(7.4, 4.5))
+    ax.set_xlim(0, 109); ax.set_ylim(3.5, 58.5); ax.axis("off")
 
-    rows = [(41, "Representations of space", "(conceived space)", "Embedded narrative (H1)",
+    rows = [(41.0, "Representations of space", "(conceived space)", "Embedded narrative",
              ["Semantic richness", "Caption length", "Video duration"]),
-            (24.5, "Representational space", "(lived space)", "Sensory enhancement (H2)",
+            (24.5, "Representational space", "(lived space)", "Sensory enhancement",
              ["On-screen text", "Visual quality, framing", "Loudness, emoji"]),
-            (8, "Spatial practice", "(perceived space)", "Interaction guidance (H3)",
+            (8.0, "Spatial practice", "(perceived space)", "Interaction guidance",
              ["Hashtags", "Location tag", "Ad label"])]
-    h = 14.5
+    h = 14.2
     for y, t1, t2, fam, cues in rows:
-        fs.box(ax, 0.6, y, 24.4, h, [t1, t2], fc=fs.LIGHT, italic_second=True, size=7.2, head_size=7.8)
-        fs.arrow(ax, (25, y + h / 2), (28, y + h / 2), lw=0.8)
-        fs.box(ax, 28, y, 31, h, [fam] + cues, size=7.2, head_size=7.8, align="left", pad_x=1.6)
-        ax.plot([59, 62], [y + h / 2] * 2, color=fs.INK, lw=0.8, zorder=2)
-    ax.plot([62, 62], [12.2, 48.2], color=fs.INK, lw=0.8, zorder=2)
+        fs.box(ax, 0.6, y, 22.8, h, [t1, t2], fc=fs.LIGHT, italic_second=True, size=7.1, head_size=7.6)
+        fs.arrow(ax, (23.4, y + h / 2), (26.2, y + h / 2), lw=0.8)
+        fs.box(ax, 26.2, y, 26.8, h, [fam] + cues, size=7.1, head_size=7.6, align="left", pad_x=1.5)
+        ax.plot([53.0, 56.2], [y + h / 2] * 2, color=fs.INK, lw=0.8, zorder=2)
 
-    fs.box(ax, 26.8, 5.4, 34.2, 52.6, [], fc="none", ls=(0, (3, 2)), lw=0.8, ec=fs.GREY, rounding=1.2, zorder=1)
-    fs.tag(ax, 43, 5.4, "H6, H7")
+    # Dashed synergy frame around the three spatial cue families (Study 3: H6, H7)
+    fs.box(ax, 25.0, 6.2, 29.2, 50.8, [], fc="none", ls=(0, (3, 2)), lw=0.8, ec=fs.GREY, rounding=1.1, zorder=1)
 
-    fs.box(ax, 71, 43, 29, 10.5, ["Video exposure", "plays", "H3a-b"], size=7.2, head_size=7.8, italic_second=True)
-    fs.box(ax, 71, 24.5, 29, 11.5, ["Affective conversion", "likes, comments (per play)", "H1b-c, H2a, H3c"], size=7.2, head_size=7.8, italic_second=True)
-    fs.box(ax, 71, 6, 29, 12.5, ["Instrumental conversion", "saves, shares (per play)", "H1a, H1c, H2a-b, H3c"], size=7.2, head_size=7.8, italic_second=True)
-    for yy in (48.2, 30.2, 12.2):
-        fs.arrow(ax, (62, yy), (71, yy))
-    fs.arrow(ax, (85.5, 43), (85.5, 36.0))
-    ax.plot([101, 103, 103, 101], [48.2, 48.2, 12.2, 12.2], color=fs.INK, lw=0.8)
-    fs.tag(ax, 104.2, 30.2, "H4", size=6.8)
-    fs.arrow(ax, (85.5, 24.5), (85.5, 18.5), style="<|-|>")
-    fs.tag(ax, 85.5, 21.5, "H5", size=6.8)
+    # Outcome boxes (right column, clean without embedded H labels; vertically centered on 48.1, 31.6, 15.1)
+    fs.box(ax, 76.5, 43.2, 26.5, 9.8, ["Video exposure", "plays"], size=7.2, head_size=7.8, italic_second=True)
+    fs.box(ax, 76.5, 26.3, 26.5, 10.6, ["Affective conversion", "likes, comments (per play)"], size=7.2, head_size=7.8, italic_second=True)
+    fs.box(ax, 76.5, 6.8, 26.5, 11.8, ["Instrumental conversion", "saves, shares (per play)"], size=7.2, head_size=7.8, italic_second=True)
 
-    fs.box(ax, 28, -8.2, 72, 5.4, ["Controls: followers, following, days since posting, caption language, posting year"],
-           size=7.2, bold_first=False, ls=(0, (3, 2)), lw=0.8, ec=fs.GREY)
-    fs.arrow(ax, (62, -2.8), (62, 4.2), ls=(0, (3, 2)), lw=0.8)
+    # Study 1 cue-family arrows with H labels directly above each straight horizontal line segment
+    ax.plot([56.2, 56.2], [15.1, 48.1], color=fs.INK, lw=0.8, zorder=2)
+    seg_specs = [
+        (48.1, "H3a\u2013b"),
+        (31.6, "H1b\u2013c, H2a, H3c"),
+        (15.1, "H1a, H1c, H2a\u2013b, H3c"),
+    ]
+    for yy, h_lbl in seg_specs:
+        fs.arrow(ax, (56.2, yy), (76.5, yy), lw=0.8)
+        ax.text(66.35, yy + 1.45, h_lbl, ha="center", va="bottom", fontsize=7.0, color=fs.INK)
+
+    # Study 3 synergy/configurational arrow from triad frame to instrumental conversion
+    fs.arrow(ax, (54.2, 9.0), (76.5, 9.0), lw=0.8, ls=(0, (4, 2)), color=fs.INK)
+    ax.text(65.35, 10.4, "H6, H7", ha="center", va="bottom", fontsize=7.0, color=fs.INK)
+
+    # Funnel transition (exposure -> conversion)
+    fs.arrow(ax, (89.75, 43.2), (89.75, 36.9), lw=0.8)
+
+    # H4: Exposure vs. conversion decoupling bracket on right
+    ax.plot([103.8, 105.6, 105.6, 103.8], [48.1, 48.1, 12.7, 12.7], color=fs.INK, lw=0.8)
+    ax.text(107.2, 30.4, "H4", ha="center", va="center", fontsize=7.2, color=fs.INK)
+
+    # H5: Affective vs. instrumental contrast arrow with label beside segment
+    fs.arrow(ax, (89.75, 26.3), (89.75, 18.6), style="<|-|>", lw=0.8)
+    ax.text(91.2, 22.45, "H5", ha="left", va="center", fontsize=7.2, color=fs.INK)
+
     save(fig, "fig_framework")
 
 

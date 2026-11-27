@@ -23,6 +23,7 @@ STAGES = [
     ("25_complementarity.py", "triad complementarity (H6)"),
     ("30_qca.py", "fsQCA configurations (H7)"),
     ("52_table_cue_stage_map.py", "cue-stage map (Appendix Table A5)"),
+    ("53_creator_counts.py", "creator distribution (Appendix Table A6)"),
     ("50_fig_diagrams.py", "framework and method-flow diagrams"),
     ("51_fig_results.py", "result figures"),
 ]

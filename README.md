@@ -36,6 +36,7 @@ All outputs are written to `outputs/tables/` and `outputs/figures/`. Random seed
 │   ├── qcalib.py                 fsQCA engine (calibration, truth table, minimisation)
 │   ├── 30_qca.py                 fsQCA, permutation placebo, bootstrap, 18 specifications (H7)
 │   ├── 52_table_cue_stage_map.py cue-stage map (Appendix Table A5)
+│   ├── 53_creator_counts.py   aggregate creator distribution (Appendix Table A6)
 │   ├── 50_fig_diagrams.py        Figures 1–3 (architecture, framework, data and analysis flow)
 │   ├── figstyle.py               shared journal figure style
 │   └── 51_fig_results.py         Figures 4–8 and 10 (coefficients, decoupling, engagement types, complementarity, landscape, robustness)
@@ -105,6 +106,7 @@ counts with `log(plays)` as an offset.
 | Appendix Table A2 Multicollinearity | `tables/table_vif.csv`, `table_correlations.csv` | 10 |
 | Appendix Tables A3–A4 Sample coverage | `tables/tableA3_coverage.csv` | 05 |
 | Appendix Table A5 Cue–stage map | `tables/table_cue_stage_map.csv` | 52 |
+| Appendix Table A6 Creator distribution | `tables/table_creator_counts.csv` | 53 |
 | fsQCA calibration and truth tables | `tables/table_qca_anchors.csv`, `_truth_tables.csv` | 30 |
 | Figure 1 Conceptual architecture; Figure 2 Framework; Figure 3 Data and analysis flow | `figures/fig_architecture.*`, `fig_framework.*`, `fig_method_flow.*` | 50 |
 | Figure 4 Funnel coefficients; Figure 5 Exposure vs. save-conversion coefficients; Figure 6 Engagement types; Figure 7 Complementarity; Figure 8 Save-conversion landscape; Figure 10 Robustness | `figures/fig_funnel_coefficients.*`, `fig_decoupling.*`, `fig_engagement_types.*`, `fig_complementarity.*`, `fig_save_landscape.*`, `fig_robustness.*` | 51 |
