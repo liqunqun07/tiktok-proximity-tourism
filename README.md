@@ -5,10 +5,8 @@ video exposure, like conversion and save conversion. Lefebvre's spatial triad is
 three cue families (embedded narrative, sensory enhancement, interaction guidance), and the analysis
 moves from net effects (negative binomial models) to decoupling tests and configurations (fsQCA).
 
-> **Terms of use — peer review only.** This repository is provided solely so that the editors and
-> reviewers of the manuscript can inspect the data and rerun the analysis. The data and code may not
-> be used, copied, redistributed or published, in whole or in part, for any other purpose without
-> prior written permission from the authors. All rights reserved.
+> **License.** The data are released under CC BY 4.0 and the code under the MIT licence. Please cite the
+> article when you reuse them.
 
 ```bash
 pip install -r requirements.txt   # Python 3.10+
